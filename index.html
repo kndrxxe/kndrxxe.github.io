@@ -56,51 +56,6 @@
       };
     </script>
 
-    <script>
-      const initParticles = () => {
-        const isDark = document.documentElement.classList.contains("dark");
-        const color = isDark ? "#525252" : "#a3a3a3";
-
-        particlesJS("particles-js", {
-          particles: {
-            number: { value: 60, density: { enable: true, value_area: 800 } },
-            color: { value: color },
-            shape: { type: "circle" },
-            opacity: { value: 0.4, random: false },
-            size: { value: 3, random: true },
-            line_linked: {
-              enable: true,
-              distance: 150,
-              color: color,
-              opacity: 0.3,
-              width: 1,
-            },
-            move: {
-              enable: true,
-              speed: 1.5,
-              direction: "none",
-              out_mode: "out",
-            },
-          },
-          interactivity: {
-            detect_on: "window",
-            events: {
-              onhover: { enable: true, mode: "grab" },
-              onclick: { enable: true, mode: "push" },
-              resize: true,
-            },
-            modes: {
-              grab: { distance: 140, line_linked: { opacity: 0.6 } },
-              push: { particles_nb: 3 },
-            },
-          },
-          retina_detect: true,
-        });
-      };
-
-      window.addEventListener("load", initParticles);
-    </script>
-
     <!-- Bootstrap Icons & AOS -->
     <link
       rel="stylesheet"
@@ -137,13 +92,8 @@
     </style>
   </head>
   <body
-    class="isolate bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 font-sans antialiased transition-colors duration-300 selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-neutral-950"
+    class="bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 font-sans antialiased transition-colors duration-300 selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-neutral-950"
   >
-    <!-- Particles.js Background -->
-    <div
-      id="particles-js"
-      class="fixed inset-0 -z-10 pointer-events-none"
-    ></div>
 
     <!-- Navbar -->
     <header
