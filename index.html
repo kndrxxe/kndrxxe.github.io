@@ -1,628 +1,1129 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Kendrix Brosas is a full stack web developer and graphic designer creating modern web experiences." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Kendrix Brosas is a full stack web developer and graphic designer creating modern web experiences."
+    />
     <title>Kendrix Brosas | Full Stack Web Developer</title>
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" href="images/icon.png" type="image/x-icon" />
     <link rel="apple-touch-icon" href="images/icon.png" />
-    <meta name="theme-color" content="white" />
+    <meta name="theme-color" content="#0a0a0a" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="apple-mobile-web-app-title" content="Personal Webpage" />
     <meta name="msapplication-TileImage" content="images/icon.png" />
     <meta name="msapplication-TileColor" content="#000000" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
-      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-      crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="css/style.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-    />
+
+    <!-- Prevent flash of wrong theme -->
+    <script>
+      if (
+        localStorage.getItem("theme") === "dark" ||
+        (!("theme" in localStorage) &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Space Grotesk", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <script>
+      const initParticles = () => {
+        const isDark = document.documentElement.classList.contains("dark");
+        const color = isDark ? "#525252" : "#a3a3a3";
+
+        particlesJS("particles-js", {
+          particles: {
+            number: { value: 60, density: { enable: true, value_area: 800 } },
+            color: { value: color },
+            shape: { type: "circle" },
+            opacity: { value: 0.4, random: false },
+            size: { value: 3, random: true },
+            line_linked: {
+              enable: true,
+              distance: 150,
+              color: color,
+              opacity: 0.3,
+              width: 1,
+            },
+            move: {
+              enable: true,
+              speed: 1.5,
+              direction: "none",
+              out_mode: "out",
+            },
+          },
+          interactivity: {
+            detect_on: "window",
+            events: {
+              onhover: { enable: true, mode: "grab" },
+              onclick: { enable: true, mode: "push" },
+              resize: true,
+            },
+            modes: {
+              grab: { distance: 140, line_linked: { opacity: 0.6 } },
+              push: { particles_nb: 3 },
+            },
+          },
+          retina_detect: true,
+        });
+      };
+
+      window.addEventListener("load", initParticles);
+    </script>
+
+    <!-- Bootstrap Icons & AOS -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <style>
+      .background {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+      }
+      .bg-grid {
+        background-image:
+          linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+      .dark .bg-grid {
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.05) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.05) 1px,
+            transparent 1px
+          );
+      }
+    </style>
   </head>
-  <body>
-    <!-- Particles.js -->
-    <canvas class="background animate__animated animate__fadeIn"></canvas>
+  <body
+    class="isolate bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 font-sans antialiased transition-colors duration-300 selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-neutral-950"
+  >
+    <!-- Particles.js Background -->
+    <div
+      id="particles-js"
+      class="fixed inset-0 -z-10 pointer-events-none"
+    ></div>
+
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg bg-black p-3 shadow-2 sticky-top">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="#">
-          <img
-            src="images/icon.png"
-            alt="Logo"
-            width="30"
-            class="d-inline-block align-text-top"
-          />
+    <header
+      class="sticky top-0 z-50 border-b border-neutral-200/80 bg-white/85 backdrop-blur-md dark:border-white/10 dark:bg-neutral-950/90 transition-colors duration-300"
+    >
+      <div
+        class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
+      >
+        <a href="#" class="flex items-center gap-3 group">
+          <div
+            class="flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-950 text-white transition-transform duration-300 group-hover:scale-105 dark:bg-white dark:text-neutral-950"
+          >
+            <i class="bi bi-code-slash text-base"></i>
+          </div>
+          <span
+            class="font-display text-sm font-semibold tracking-wider text-neutral-950 dark:text-white uppercase"
+          >
+            Kendrix<span class="text-neutral-400 dark:text-neutral-500"
+              >.dev</span
+            >
+          </span>
         </a>
-        <button
-          class="navbar-toggler collapsed"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNavDropdown"
-          aria-controls="navbarNavDropdown"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="icon-bar top-bar"></span>
-          <span class="icon-bar middle-bar"></span>
-          <span class="icon-bar bottom-bar"></span>
-        </button>
-        <div
-          class="collapse navbar-collapse justify-content-end my-1"
-          id="navbarNavDropdown"
-        >
-          <ul class="navbar-nav">
-            <li class="nav-item">
-              <a class="nav-link" aria-current="page" href="#">HOME</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#about">ABOUT</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#projects">PROJECTS</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contact">CONTACT</a>
-            </li>
-          </ul>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden items-center gap-7 md:flex">
+          <a
+            href="#"
+            class="text-xs font-medium tracking-widest text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+            >HOME</a
+          >
+          <a
+            href="#about"
+            class="text-xs font-medium tracking-widest text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+            >ABOUT</a
+          >
+          <a
+            href="#projects"
+            class="text-xs font-medium tracking-widest text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+            >PROJECTS</a
+          >
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle dark mode"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-700 transition hover:bg-neutral-100 dark:border-white/15 dark:text-neutral-300 dark:hover:bg-white/10"
+          >
+            <i class="bi bi-moon-stars dark:hidden"></i>
+            <i class="bi bi-sun hidden dark:inline"></i>
+          </button>
+          <a
+            href="#contact"
+            class="rounded-full bg-neutral-950 px-4 py-2 text-xs font-semibold tracking-wider text-white transition hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
+          >
+            CONTACT
+          </a>
+        </nav>
+
+        <!-- Mobile Controls -->
+        <div class="flex items-center gap-2 md:hidden">
+          <button
+            id="theme-toggle-mobile"
+            type="button"
+            aria-label="Toggle dark mode"
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-200 text-neutral-700 transition hover:bg-neutral-100 dark:border-white/15 dark:text-white dark:hover:bg-white/10"
+          >
+            <i class="bi bi-moon-stars dark:hidden"></i>
+            <i class="bi bi-sun hidden dark:inline"></i>
+          </button>
+          <button
+            id="menu-btn"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            class="flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-200 text-neutral-900 transition hover:bg-neutral-100 dark:border-white/15 dark:text-white dark:hover:bg-white/10"
+          >
+            <i class="bi bi-list text-xl" id="menu-icon"></i>
+          </button>
         </div>
       </div>
-    </nav>
+
+      <!-- Mobile Dropdown Menu -->
+      <nav
+        id="mobile-menu"
+        class="hidden border-t border-neutral-200 bg-white px-6 py-4 dark:border-white/10 dark:bg-neutral-950 md:hidden"
+      >
+        <div class="flex flex-col space-y-4">
+          <a
+            href="#"
+            class="mobile-link text-sm font-medium tracking-widest text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+            >HOME</a
+          >
+          <a
+            href="#about"
+            class="mobile-link text-sm font-medium tracking-widest text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+            >ABOUT</a
+          >
+          <a
+            href="#projects"
+            class="mobile-link text-sm font-medium tracking-widest text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+            >PROJECTS</a
+          >
+          <a
+            href="#contact"
+            class="mobile-link text-sm font-medium tracking-widest text-neutral-950 dark:text-white"
+            >CONTACT</a
+          >
+        </div>
+      </nav>
+    </header>
+
     <!-- Hero Section -->
-    <section class="container d-flex justify-content-center text-center mb-2 hero hero-section">
-      <div class="row align-items-center" data-aos="fade-right">
-        <div class="col-auto">
-          <h1 class="display-1 text-black fw-bold">Kendrix Brosas</h1>
-          <p class="lead">
-            Full Stack Web Developer | Graphic Designer | IT Professional
+    <section class="relative overflow-hidden bg-grid">
+      <div
+        class="mx-auto flex min-h-[88vh] max-w-6xl flex-col-reverse items-center justify-center gap-12 px-6 py-20 lg:flex-row lg:justify-between"
+      >
+        <div class="max-w-2xl text-center lg:text-left" data-aos="fade-right">
+          <div
+            class="mb-6 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white/80 px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-sm backdrop-blur-sm dark:border-white/15 dark:bg-white/5 dark:text-neutral-300"
+          >
+            <span
+              class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"
+            ></span>
+            Available for projects &amp; collaborations
+          </div>
+
+          <h1
+            class="font-display text-5xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-6xl lg:text-7xl"
+          >
+            Kendrix Brosas
+          </h1>
+
+          <p
+            class="mt-5 text-lg font-medium text-neutral-600 dark:text-neutral-300 sm:text-xl"
+          >
+            Full Stack Web Developer &middot; Graphic Designer &middot; IT
+            Professional
           </p>
-          <div class="d-flex gap-3 flex-wrap justify-content-center">
-            <a class="btn rounded fs-4" style="width: 45%" href="#projects"
-              >PROJECTS</a
-            >
+
+          <p
+            class="mt-4 max-w-xl text-base leading-relaxed text-neutral-500 dark:text-neutral-400 mx-auto lg:mx-0"
+          >
+            Crafting scalable web applications, intuitive interfaces, and
+            automated systems that solve real-world problems.
+          </p>
+
+          <div
+            class="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+          >
             <a
-              class="btn rounded btn-black fs-4"
-              style="width: 45%"
+              href="#projects"
+              class="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-7 py-3.5 text-sm font-semibold tracking-wide text-white shadow-lg shadow-neutral-950/15 transition duration-200 hover:-translate-y-0.5 hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
+            >
+              View Projects
+              <i class="bi bi-arrow-down-right"></i>
+            </a>
+            <a
               href="https://kendrixbrosas.vercel.app/"
               target="_blank"
-              >RESUME</a
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-3.5 text-sm font-semibold tracking-wide text-neutral-900 transition duration-200 hover:-translate-y-0.5 hover:border-neutral-950 hover:bg-neutral-50 dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:border-white dark:hover:bg-white/10"
             >
+              Resume
+              <i class="bi bi-box-arrow-up-right text-xs"></i>
+            </a>
+            <a
+              href="files/Kendrix-Brosas-CV.pdf"
+              download
+              aria-label="Download CV as PDF"
+              title="Download CV (PDF)"
+              class="inline-flex h-[50px] w-[50px] items-center justify-center rounded-full border border-neutral-300 bg-white text-neutral-900 transition duration-200 hover:-translate-y-0.5 hover:border-neutral-950 hover:bg-neutral-50 dark:border-white/20 dark:bg-white/5 dark:text-white dark:hover:border-white dark:hover:bg-white/10"
+            >
+              <i class="bi bi-download"></i>
+            </a>
           </div>
         </div>
-        <div
-          class="col-auto mx-1 d-none d-sm-none d-md-none d-xl-block"
-          data-aos="fade-left"
-        >
+
+        <div class="relative flex-shrink-0" data-aos="fade-left">
+          <div
+            class="absolute -inset-3 rounded-full bg-gradient-to-tr from-neutral-200 via-neutral-100 to-white blur-xl dark:from-neutral-800 dark:via-neutral-900 dark:to-black"
+          ></div>
           <img
-            style="max-width: 100%"
-            class="rounded-circle border border-5 border-black image"
             src="images/hero-image.png"
-            alt=""
-            srcset=""
-            width="400"
+            alt="Kendrix Brosas Portrait"
+            class="relative h-64 w-64 rounded-full border-4 border-neutral-950 dark:border-white/20 object-cover shadow-2xl sm:h-80 sm:w-80 lg:h-96 lg:w-96"
           />
         </div>
       </div>
     </section>
+
     <!-- About Section -->
-    <section class="container-fluid bg-black about">
-      <div class="container py-5" id="about">
-        <h1
-          class="display-3 text-white pt-4 fw-bold"
-          data-aos="fade-up"
-          data-aos-offset="200"
-          data-aos-duration="500"
-        >
-          About
-        </h1>
-        <hr data-aos="fade-up" data-aos-offset="200" data-aos-duration="500" />
-        <div class="row d-flex g-5 justify-content-center py-3">
-          <div
-            class="col-auto col-lg-6"
-            data-aos="fade-right"
-            data-aos-offset="200"
-            data-aos-duration="500"
+    <section
+      id="about"
+      class="bg-neutral-950 py-24 text-white dark:border-t dark:border-white/10 dark:bg-neutral-900/50"
+    >
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="mb-14" data-aos="fade-up">
+          <p
+            class="font-display text-xs font-semibold tracking-[0.2em] text-neutral-400 uppercase"
           >
-            <h1 class="display-5 text-white fw-bold mb-4 text-uppercase">
+            Introduction
+          </p>
+          <h2
+            class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl"
+          >
+            About Me
+          </h2>
+          <div class="mt-4 h-1 w-16 rounded-full bg-white"></div>
+        </div>
+
+        <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <!-- Bio -->
+          <div
+            class="lg:col-span-6 space-y-5 text-base leading-relaxed text-neutral-300 sm:text-lg"
+            data-aos="fade-right"
+          >
+            <h3 class="font-display text-2xl font-semibold text-white">
               Get to know me
-            </h1>
-            <p class="text-white text-justify fs-5">
+            </h3>
+            <p>
               I’m a dedicated Full-Stack Developer with a passion for creating
-              innovative web and mobile applications. <br /><br />
+              innovative web and mobile applications.
+            </p>
+            <p>
               With a Bachelor’s degree in Information Technology and a focus on
               Web and Mobile Application Development, I bring a comprehensive
               understanding of both frontend and backend technologies to every
               project. From crafting responsive designs to optimizing backend
-              performance, <br /><br />
-              I strive to deliver high-quality, scalable, and user-centric
-              applications. I’m also skilled in graphic design and have a keen
-              eye for detail, which allows me to create visually stunning
-              interfaces that enhance the user experience. Let’s create
-              something amazing together!
+              performance, I strive to deliver high-quality, scalable, and
+              user-centric applications.
+            </p>
+            <p>
+              I’m also skilled in graphic design and have a keen eye for detail,
+              which allows me to create visually compelling interfaces that
+              elevate the user experience. Let’s create something amazing
+              together!
             </p>
           </div>
-          <div
-            class="col-auto col-lg-6"
-            data-aos="fade-left"
-            data-aos-offset="200"
-            data-aos-duration="500"
-          >
-            <h1 class="display-5 text-white fw-bold mb-4 text-uppercase">
+
+          <!-- Tech Stack Grid -->
+          <div class="lg:col-span-6" data-aos="fade-left">
+            <h3 class="mb-6 font-display text-2xl font-semibold text-white">
               Tech Stack
-            </h1>
-            <div class="row justify-content-center">
-              <div class="col-auto text-center">
+            </h3>
+            <div class="grid grid-cols-3 gap-4 sm:grid-cols-4">
+              <div
+                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
+              >
                 <img
                   src="https://skillicons.dev/icons?i=html"
                   alt="HTML"
-                  width="60"
-                  class="img-fluid"
+                  class="h-12 w-12 transition group-hover:scale-110"
                 />
-                <p class="text-white text-center">HTML</p>
+                <span class="text-xs font-medium text-neutral-300">HTML</span>
               </div>
-              <div class="col-auto text-center">
+              <div
+                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
+              >
                 <img
                   src="https://skillicons.dev/icons?i=css"
                   alt="CSS"
-                  width="60"
-                  class="img-fluid"
+                  class="h-12 w-12 transition group-hover:scale-110"
                 />
-                <p class="text-white text-center">CSS</p>
+                <span class="text-xs font-medium text-neutral-300">CSS</span>
               </div>
-              <div class="col-auto text-center">
+              <div
+                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
+              >
                 <img
                   src="https://skillicons.dev/icons?i=js"
                   alt="JavaScript"
-                  width="60"
-                  class="img-fluid"
+                  class="h-12 w-12 transition group-hover:scale-110"
                 />
-                <p class="text-white text-center">JavaScript</p>
+                <span class="text-xs font-medium text-neutral-300"
+                  >JavaScript</span
+                >
               </div>
-              <div class="col-auto text-center">
+              <div
+                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
+              >
                 <img
                   src="https://skillicons.dev/icons?i=php"
                   alt="PHP"
-                  width="60"
-                  class="img-fluid"
+                  class="h-12 w-12 transition group-hover:scale-110"
                 />
-                <p class="text-white text-center">PHP</p>
+                <span class="text-xs font-medium text-neutral-300">PHP</span>
               </div>
-              <div class="col-auto text-center">
+              <div
+                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
+              >
                 <img
                   src="https://skillicons.dev/icons?i=mysql"
                   alt="MySQL"
-                  width="60"
-                  class="img-fluid"
+                  class="h-12 w-12 transition group-hover:scale-110"
                 />
-                <p class="text-white text-center">MySQL</p>
+                <span class="text-xs font-medium text-neutral-300">MySQL</span>
               </div>
-              <div class="col-auto text-center">
+              <div
+                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
+              >
                 <img
                   src="https://skillicons.dev/icons?i=bootstrap"
                   alt="Bootstrap"
-                  width="60"
-                  class="img-fluid"
+                  class="h-12 w-12 transition group-hover:scale-110"
                 />
-                <p class="text-white text-center">Bootstrap</p>
+                <span class="text-xs font-medium text-neutral-300"
+                  >Bootstrap</span
+                >
               </div>
-              <div class="col-auto text-center">
+              <div
+                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
+              >
                 <img
                   src="https://skillicons.dev/icons?i=cs"
-                  alt="jQuery"
-                  width="60"
-                  class="img-fluid"
+                  alt="C Sharp"
+                  class="h-12 w-12 transition group-hover:scale-110"
                 />
-                <p class="text-white text-center">C Sharp</p>
+                <span class="text-xs font-medium text-neutral-300">C#</span>
               </div>
-              <div class="col-auto text-center">
+              <div
+                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
+              >
                 <img
                   src="https://skillicons.dev/icons?i=python"
-                  alt="Laravel"
-                  width="60"
-                  class="img-fluid"
+                  alt="Python"
+                  class="h-12 w-12 transition group-hover:scale-110"
                 />
-                <p class="text-white text-center">Python</p>
+                <span class="text-xs font-medium text-neutral-300">Python</span>
               </div>
-              <div class="col-auto text-center">
+              <div
+                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
+              >
                 <img
                   src="https://skillicons.dev/icons?i=java"
-                  alt="Laravel"
-                  width="60"
-                  class="img-fluid"
+                  alt="Java"
+                  class="h-12 w-12 transition group-hover:scale-110"
                 />
-                <p class="text-white text-center">Java</p>
+                <span class="text-xs font-medium text-neutral-300">Java</span>
               </div>
-              <div class="col-auto text-center">
+              <div
+                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
+              >
                 <img
                   src="https://skillicons.dev/icons?i=github"
-                  alt="Laravel"
-                  width="60"
-                  class="img-fluid"
+                  alt="GitHub"
+                  class="h-12 w-12 transition group-hover:scale-110"
                 />
-                <p class="text-white text-center">GitHub</p>
+                <span class="text-xs font-medium text-neutral-300">GitHub</span>
               </div>
-              <div class="col-auto text-center">
+              <div
+                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
+              >
                 <img
                   src="https://skillicons.dev/icons?i=kali"
-                  alt="Laravel"
-                  width="60"
-                  class="img-fluid"
+                  alt="Kali Linux"
+                  class="h-12 w-12 transition group-hover:scale-110"
                 />
-                <p class="text-white text-center">Kali Linux</p>
+                <span class="text-xs font-medium text-neutral-300"
+                  >Kali Linux</span
+                >
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
+
     <!-- Projects Section -->
-    <section class="container-fluid bg-light projects" id="projects">
-      <div class="container py-5">
-        <h1
-          class="display-3 text-black pt-4 fw-bold"
-          data-aos="fade-up"
-          data-aos-offset="200"
-          data-aos-duration="500"
-        >
-          Projects
-        </h1>
-        <hr
-          class="hr-black"
-          data-aos="fade-up"
-          data-aos-offset="200"
-          data-aos-duration="500"
-        />
-        <div
-          class="row g-5 py-3 align-items-center justify-content-center system"
-        >
-          <div
-            class="col-auto col-lg-6"
-            data-aos="fade-right"
-            data-aos-offset="200"
-            data-aos-duration="500"
+    <section
+      id="projects"
+      class="bg-neutral-50 py-24 dark:border-t dark:border-white/10 dark:bg-neutral-950"
+    >
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="mb-16" data-aos="fade-up">
+          <p
+            class="font-display text-xs font-semibold tracking-[0.2em] text-neutral-500 dark:text-neutral-400 uppercase"
           >
-            <img
-              src="systems/1.png"
-              alt="Screenshot of the Liliw RHU Vaccination Records System"
-              width="500"
-              style="max-width: 100%"
-            />
-          </div>
-          <div
-            class="col-auto text-center col-lg-6"
-            data-aos="fade-left"
-            data-aos-offset="200"
-            data-aos-duration="500"
+            Selected Work
+          </p>
+          <h2
+            class="mt-2 font-display text-4xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-5xl"
           >
-            <h1
-              class="display-6 text-black fw-bold mb-4 text-uppercase text-center"
-            >
-              Liliw RHU Vaccination Records System
-            </h1>
-            <hr class="hr-black" />
-            <p class="lead text-justify">
-              This system is a web-based application that aims to automate the
-              process of managing the vaccination records of the residents of
-              Liliw, Laguna. It is designed to help the Rural Health Unit (RHU)
-              staff to easily manage and access the vaccination records of the
-              residents.
-            </p>
-          </div>
+            Projects
+          </h2>
+          <div
+            class="mt-4 h-1 w-16 rounded-full bg-neutral-950 dark:bg-white"
+          ></div>
         </div>
-        <div
-          class="row g-5 py-3 align-items-center justify-content-center system"
-        >
-          <div
-            class="col-auto col-lg-6"
-            data-aos="fade-right"
-            data-aos-offset="200"
-            data-aos-duration="500"
+
+        <div class="space-y-10">
+          <!-- Project 1 -->
+          <article
+            class="group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
+            data-aos="fade-up"
           >
-            <img
-              src="systems/2.png"
-              alt="Screenshot of the Inventory System dashboard"
-              width="500"
-              style="max-width: 100%"
-            />
-          </div>
-          <div
-            class="col-auto text-center col-lg-6"
-            data-aos="fade-left"
-            data-aos-offset="200"
-            data-aos-duration="500"
-          >
-            <h1
-              class="display-6 text-black fw-bold mb-4 text-uppercase text-justify text-center"
+            <div
+              class="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800"
             >
-              Inventory System
-            </h1>
-            <hr class="hr-black" />
-            <p class="lead text-justify">
-              This project is a comprehensive sales inventory system designed to
-              streamline the management of sales and inventory for businesses.
-              It includes features such as product tracking, sales reporting,
-              and inventory control to ensure efficient and accurate business
-              operations.
-            </p>
-          </div>
-        </div>
-        <div
-          class="row g-5 py-3 align-items-center justify-content-center system"
-        >
-          <div
-            class="col-auto col-lg-6"
-            data-aos="fade-right"
-            data-aos-offset="200"
-            data-aos-duration="500"
+              <img
+                src="systems/1.png"
+                alt="Screenshot of the Liliw RHU Vaccination Records System"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="space-y-4">
+              <span
+                class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300"
+              >
+                01 &middot; Web System
+              </span>
+              <h3
+                class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl"
+              >
+                Liliw RHU Vaccination Records System
+              </h3>
+              <p class="leading-relaxed text-neutral-600 dark:text-neutral-400">
+                A web-based application that automates the process of managing
+                vaccination records for the residents of Liliw, Laguna. Designed
+                to help Rural Health Unit (RHU) staff easily manage and access
+                resident vaccination records.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >PHP</span
+                >
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >MySQL</span
+                >
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >JavaScript</span
+                >
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >Bootstrap</span
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article
+            class="group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
+            data-aos="fade-up"
           >
-            <img
-              src="systems/3.png"
-              alt="Screenshot of the World Traveler Magazine project"
-              width="500"
-              style="max-width: 100%"
-            />
-          </div>
-          <div
-            class="col-auto col-lg-6"
-            data-aos="fade-left"
-            data-aos-offset="200"
-            data-aos-duration="500"
-          >
-            <h1
-              class="display-6 text-black fw-bold mb-4 text-uppercase text-center"
+            <div
+              class="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800 md:order-2"
             >
-              World Traveler Magazine
-            </h1>
-            <hr class="hr-black" />
-            <p class="lead text-justify">
-              This project is a digital magazine that showcases travel
-              destinations around the world. It features articles, photos, and
-              travel tips to inspire and inform travelers.
-            </p>
-          </div>
-        </div>
-        <div
-          class="row g-5 py-3 align-items-center justify-content-center system"
-        >
-          <div
-            class="col-auto col-lg-6"
-            data-aos="fade-right"
-            data-aos-offset="200"
-            data-aos-duration="500"
+              <img
+                src="systems/2.png"
+                alt="Screenshot of the Inventory System dashboard"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="space-y-4 md:order-1">
+              <span
+                class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300"
+              >
+                02 &middot; Business App
+              </span>
+              <h3
+                class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl"
+              >
+                Inventory System
+              </h3>
+              <p class="leading-relaxed text-neutral-600 dark:text-neutral-400">
+                A comprehensive sales inventory system designed to streamline
+                sales and inventory management for businesses. Includes product
+                tracking, sales reporting, and inventory control for accurate
+                business operations.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >PHP</span
+                >
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >MySQL</span
+                >
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >JavaScript</span
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article
+            class="group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
+            data-aos="fade-up"
           >
-            <img
-              src="systems/4.png"
-              alt="Screenshot of the OYC Inventory System"
-              width="500"
-              style="max-width: 100%"
-            />
-          </div>
-          <div
-            class="col-auto text-center col-lg-6"
-            data-aos="fade-left"
-            data-aos-offset="200"
-            data-aos-duration="500"
-          >
-            <h1
-              class="display-6 text-black fw-bold mb-4 text-uppercase text-center"
+            <div
+              class="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800"
             >
-              OYC Inventory System
-            </h1>
-            <hr class="hr-black" />
-            <p class="lead text-justify">
-              This system is a web-based application that aims to automate the
-              process of managing the inventory of a business. It is designed to
-              help business owners and staff to easily manage and access the
-              information of their products.
-            </p>
-          </div>
-        </div>
-        <div
-          class="row g-5 py-3 align-items-center justify-content-center system"
-        >
-          <div
-            class="col-auto col-lg-6"
-            data-aos="fade-right"
-            data-aos-offset="200"
-            data-aos-duration="500"
+              <img
+                src="systems/3.png"
+                alt="Screenshot of the World Traveler Magazine project"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="space-y-4">
+              <span
+                class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300"
+              >
+                03 &middot; Digital Media
+              </span>
+              <h3
+                class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl"
+              >
+                World Traveler Magazine
+              </h3>
+              <p class="leading-relaxed text-neutral-600 dark:text-neutral-400">
+                A digital magazine showcasing travel destinations around the
+                world. Features articles, photography, and travel tips crafted
+                to inspire and inform modern travelers.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >HTML</span
+                >
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >CSS</span
+                >
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >JavaScript</span
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article
+            class="group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
+            data-aos="fade-up"
           >
-            <img
-              src="systems/5.png"
-              alt="Screenshot of the Electronic Barangay Profiling and Monitoring System"
-              width="500"
-              style="max-width: 100%"
-            />
-          </div>
-          <div
-            class="col-auto text-start col-lg-6"
-            data-aos="fade-left"
-            data-aos-offset="200"
-            data-aos-duration="500"
-          >
-            <h1
-              class="display-6 text-black fw-bold mb-4 text-uppercase text-center"
+            <div
+              class="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800 md:order-2"
             >
-              Electronic Barangay Integrated Profiling and Monitoring System
-            </h1>
-            <hr class="hr-black" />
-            <p class="lead text-justify">
-              This system is a web-based application that aims to automate the
-              process of profiling and monitoring the residents of a barangay.
-              It is designed to help barangay officials and staff to easily
-              manage and access the information of their constituents.
-            </p>
-          </div>
-        </div>
-        <div
-          class="row g-5 py-3 align-items-center justify-content-center system"
-        >
-          <div
-            class="col-auto col-lg-6"
-            data-aos="fade-right"
-            data-aos-offset="200"
-            data-aos-duration="500"
+              <img
+                src="systems/4.png"
+                alt="Screenshot of the OYC Inventory System"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="space-y-4 md:order-1">
+              <span
+                class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300"
+              >
+                04 &middot; Web System
+              </span>
+              <h3
+                class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl"
+              >
+                OYC Inventory System
+              </h3>
+              <p class="leading-relaxed text-neutral-600 dark:text-neutral-400">
+                A web-based application that automates business inventory
+                workflows, enabling owners and staff to effortlessly manage,
+                track, and access product information.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >PHP</span
+                >
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >MySQL</span
+                >
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >JavaScript</span
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article
+            class="group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
+            data-aos="fade-up"
           >
-            <img
-              src="systems/6.png"
-              alt="Screenshot of the Plaridel Integrated National High School Enrollment System"
-              width="500"
-              style="max-width: 100%"
-            />
-          </div>
-          <div
-            class="col-auto text-start col-lg-6"
-            data-aos="fade-left"
-            data-aos-offset="200"
-            data-aos-duration="500"
-          >
-            <h1
-              class="display-6 text-black fw-bold mb-4 text-uppercase text-center"
+            <div
+              class="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800"
             >
-              Plaridel Integrated National High School Enrollment System
-            </h1>
-            <hr class="hr-black" />
-            <p class="lead text-justify">
-              This system is a comprehensive web-based application designed to
-              streamline the enrollment process for students. This system allows
-              school administrators to efficiently manage student information,
-              track enrollment status, and generate reports. It aims to reduce
-              paperwork, minimize errors, and improve the overall efficiency of
-              the enrollment process.
-            </p>
-          </div>
+              <img
+                src="systems/5.png"
+                alt="Screenshot of the Electronic Barangay Profiling and Monitoring System"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="space-y-4">
+              <span
+                class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300"
+              >
+                05 &middot; GovTech
+              </span>
+              <h3
+                class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl"
+              >
+                Electronic Barangay Integrated Profiling and Monitoring System
+              </h3>
+              <p class="leading-relaxed text-neutral-600 dark:text-neutral-400">
+                A web-based platform designed to automate the profiling and
+                monitoring of barangay residents, helping local officials and
+                staff efficiently manage constituent records.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >PHP</span
+                >
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >MySQL</span
+                >
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >JavaScript</span
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 6 -->
+          <article
+            class="group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
+            data-aos="fade-up"
+          >
+            <div
+              class="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800 md:order-2"
+            >
+              <img
+                src="systems/6.png"
+                alt="Screenshot of the Plaridel Integrated National High School Enrollment System"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="space-y-4 md:order-1">
+              <span
+                class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300"
+              >
+                06 &middot; EdTech
+              </span>
+              <h3
+                class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl"
+              >
+                Plaridel Integrated National High School Enrollment System
+              </h3>
+              <p class="leading-relaxed text-neutral-600 dark:text-neutral-400">
+                A web-based enrollment management system allowing school
+                administrators to manage student information, track enrollment
+                status, and generate reports—reducing paperwork and errors.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >PHP</span
+                >
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >MySQL</span
+                >
+                <span
+                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
+                  >JavaScript</span
+                >
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
+
     <!-- Contact Section -->
-    <section class="container-fluid bg-black contact" id="contact">
-      <div class="container py-5">
-        <h1
-          class="display-3 text-white pt-4 fw-bold"
-          data-aos="fade-up"
-          data-aos-offset="200"
-          data-aos-duration="500"
-        >
-          Contact
-        </h1>
-        <hr data-aos="fade-up" data-aos-offset="200" data-aos-duration="500" />
-        <div class="row g-5 py-3">
-          <div
-            class="col-auto col-lg-6"
-            data-aos="fade-right"
-            data-aos-offset="200"
-            data-aos-duration="500"
+    <section
+      id="contact"
+      class="bg-neutral-950 py-24 text-white dark:border-t dark:border-white/10 dark:bg-neutral-900/50"
+    >
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="mb-14" data-aos="fade-up">
+          <p
+            class="font-display text-xs font-semibold tracking-[0.2em] text-neutral-400 uppercase"
           >
-            <h1 class="display-5 text-white fw-bold mb-4 text-uppercase">
-              Get in touch
-            </h1>
-            <p class="text-white text-justify fs-5">
-              I’m always open to new projects and collaborations. If you have an
-              idea for a project or need help with an existing one, feel free to
-              reach out to me. I’d love to hear from you!
-            </p>
-          </div>
-          <div
-            class="col-auto col-lg-6"
-            data-aos="fade-left"
-            data-aos-offset="200"
-            data-aos-duration="500"
+            Say Hello
+          </p>
+          <h2
+            class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl"
           >
-            <h1 class="display-5 text-white fw-bold mb-4 text-uppercase">
-              Connect with me
-            </h1>
-            <div class="mb-3">
-              <p class="text-light lead fs-4 mb-2">Email Me</p>
+            Contact
+          </h2>
+          <div class="mt-4 h-1 w-16 rounded-full bg-white"></div>
+        </div>
+
+        <div class="grid gap-12 lg:grid-cols-12">
+          <!-- Contact Info Cards -->
+          <div class="lg:col-span-5 space-y-6" data-aos="fade-right">
+            <div class="space-y-3">
+              <h3 class="font-display text-2xl font-semibold text-white">
+                Get in touch
+              </h3>
+              <p class="text-base leading-relaxed text-neutral-400">
+                I’m always open to new projects and collaborations. Have an idea
+                or need help with an existing build? Send a message or reach out
+                directly.
+              </p>
+            </div>
+
+            <div class="grid gap-4">
               <a
                 href="mailto:brosaskndrx05@gmail.com"
-                class="lead text-light text-decoration-none fs-2 fw-bold"
-                >brosaskndrx05@gmail.com</a
+                class="group rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/10"
               >
-            </div>
-            <div class="mb-3">
-              <p class="text-light lead fs-4 mb-2">Let's Talk</p>
-              <br />
+                <div class="flex items-center justify-between">
+                  <span
+                    class="text-xs font-semibold tracking-widest text-neutral-400 uppercase"
+                    >Email Me</span
+                  >
+                  <i
+                    class="bi bi-arrow-up-right text-neutral-400 transition group-hover:text-white"
+                  ></i>
+                </div>
+                <p
+                  class="mt-2 break-all font-display text-lg font-bold text-white"
+                >
+                  brosaskndrx05@gmail.com
+                </p>
+              </a>
+
               <a
                 href="tel:+639664179718"
-                class="lead text-light text-decoration-none fs-2 fw-bold"
-                >(+63) 9664179718</a
+                class="group rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/10"
               >
-              <br />
+                <div class="flex items-center justify-between">
+                  <span
+                    class="text-xs font-semibold tracking-widest text-neutral-400 uppercase"
+                    >Phone 1</span
+                  >
+                  <i
+                    class="bi bi-telephone text-neutral-400 transition group-hover:text-white"
+                  ></i>
+                </div>
+                <p class="mt-2 font-display text-lg font-bold text-white">
+                  (+63) 966 417 9718
+                </p>
+              </a>
+
               <a
                 href="tel:+639213023468"
-                class="lead text-light text-decoration-none fs-2 fw-bold"
-                >(+63) 9213023468</a
+                class="group rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/10"
               >
+                <div class="flex items-center justify-between">
+                  <span
+                    class="text-xs font-semibold tracking-widest text-neutral-400 uppercase"
+                    >Phone 2</span
+                  >
+                  <i
+                    class="bi bi-telephone text-neutral-400 transition group-hover:text-white"
+                  ></i>
+                </div>
+                <p class="mt-2 font-display text-lg font-bold text-white">
+                  (+63) 921 302 3468
+                </p>
+              </a>
             </div>
+          </div>
+
+          <!-- Direct Contact Form -->
+          <div class="lg:col-span-7" data-aos="fade-left">
+            <form
+              action="YOUR_FORM_ENDPOINT"
+              method="POST"
+              class="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8 space-y-5"
+            >
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    for="name"
+                    class="mb-2 block text-xs font-semibold tracking-wider text-neutral-300 uppercase"
+                    >Name</label
+                  >
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Your name"
+                    class="w-full rounded-xl border border-white/15 bg-neutral-900/70 px-4 py-3 text-sm text-white placeholder-neutral-500 outline-none transition focus:border-white"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="email"
+                    class="mb-2 block text-xs font-semibold tracking-wider text-neutral-300 uppercase"
+                    >Email</label
+                  >
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    class="w-full rounded-xl border border-white/15 bg-neutral-900/70 px-4 py-3 text-sm text-white placeholder-neutral-500 outline-none transition focus:border-white"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  for="subject"
+                  class="mb-2 block text-xs font-semibold tracking-wider text-neutral-300 uppercase"
+                  >Subject</label
+                >
+                <input
+                  id="subject"
+                  name="subject"
+                  type="text"
+                  required
+                  placeholder="Project inquiry"
+                  class="w-full rounded-xl border border-white/15 bg-neutral-900/70 px-4 py-3 text-sm text-white placeholder-neutral-500 outline-none transition focus:border-white"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="message"
+                  class="mb-2 block text-xs font-semibold tracking-wider text-neutral-300 uppercase"
+                  >Message</label
+                >
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  required
+                  placeholder="Tell me about your project..."
+                  class="w-full resize-none rounded-xl border border-white/15 bg-neutral-900/70 px-4 py-3 text-sm text-white placeholder-neutral-500 outline-none transition focus:border-white"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold tracking-wide text-neutral-950 transition hover:bg-neutral-200 sm:w-auto"
+              >
+                Send Message
+                <i class="bi bi-send"></i>
+              </button>
+            </form>
           </div>
         </div>
       </div>
     </section>
+
     <!-- Footer -->
-    <footer class="container-fluid px-4 py-4 bg-black border-top border-light">
-      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
-        <div class="d-flex align-items-center">
-          <span class="text-light"
-            >©
-            <span
-              ><script>
-                document.write(new Date().getFullYear());
-              </script></span
-            >
-            Kendrix Brosas. | All Rights Reserved.</span
-          >
-        </div>
-        <ul class="nav list-unstyled d-flex flex-wrap align-items-center gap-3 mb-0 social-links">
+    <footer
+      class="border-t border-white/10 bg-neutral-950 py-8 text-neutral-400"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 sm:flex-row"
+      >
+        <p class="text-sm">
+          &copy; <span id="current-year"></span> Kendrix Brosas. All rights
+          reserved.
+        </p>
+
+        <ul class="flex items-center gap-4">
           <li>
-            <a href="https://www.github.com/kndrxxe" target="_blank" aria-label="GitHub">
+            <a
+              href="https://www.github.com/kndrxxe"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-white hover:bg-white hover:text-neutral-950"
+            >
               <i class="bi bi-github"></i>
             </a>
           </li>
           <li>
-            <a href="https://www.facebook.com/KendrixBrosas" target="_blank" aria-label="Facebook">
+            <a
+              href="https://www.facebook.com/KendrixBrosas"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-white hover:bg-white hover:text-neutral-950"
+            >
               <i class="bi bi-facebook"></i>
             </a>
           </li>
           <li>
-            <a href="https://www.x.com/kndrxxe" target="_blank" aria-label="X">
+            <a
+              href="https://www.x.com/kndrxxe"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-white hover:bg-white hover:text-neutral-950"
+            >
               <i class="bi bi-twitter-x"></i>
             </a>
           </li>
           <li>
-            <a href="https://www.instagram.com/kndrxxe" target="_blank" aria-label="Instagram">
+            <a
+              href="https://www.instagram.com/kndrxxe"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-white hover:bg-white hover:text-neutral-950"
+            >
               <i class="bi bi-instagram"></i>
             </a>
           </li>
           <li>
-            <a href="https://www.linkedin.com/in/kendrixbrosas" target="_blank" aria-label="LinkedIn">
+            <a
+              href="https://www.linkedin.com/in/kendrixbrosas"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-white hover:bg-white hover:text-neutral-950"
+            >
               <i class="bi bi-linkedin"></i>
             </a>
           </li>
         </ul>
       </div>
     </footer>
+
+    <!-- Scripts -->
     <script src="js/script.js"></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-      crossorigin="anonymous"
-    ></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.2/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-      AOS.init();
+      // Init AOS
+      AOS.init({
+        once: true,
+        duration: 600,
+        offset: 80,
+      });
+
+      // Dynamic Footer Year
+      document.getElementById("current-year").textContent =
+        new Date().getFullYear();
+
+      // Dark Mode Toggle
+      const toggleTheme = () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+        initParticles();
+      };
+      document
+        .getElementById("theme-toggle")
+        .addEventListener("click", toggleTheme);
+      document
+        .getElementById("theme-toggle-mobile")
+        .addEventListener("click", toggleTheme);
+
+      // Mobile Navigation Toggle
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const menuIcon = document.getElementById("menu-icon");
+      const mobileLinks = document.querySelectorAll(".mobile-link");
+
+      menuBtn.addEventListener("click", () => {
+        const isHidden = mobileMenu.classList.toggle("hidden");
+        menuBtn.setAttribute("aria-expanded", String(!isHidden));
+        menuIcon.className = isHidden
+          ? "bi bi-list text-xl"
+          : "bi bi-x-lg text-lg";
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuIcon.className = "bi bi-list text-xl";
+        });
+      });
     </script>
   </body>
 </html>
