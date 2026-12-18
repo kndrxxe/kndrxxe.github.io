@@ -8,6 +8,23 @@
       content="Kendrix Brosas is a full stack web developer and graphic designer creating modern web experiences."
     />
     <title>Kendrix Brosas | Full Stack Web Developer</title>
+
+    <!-- Open Graph / Social Meta Tags -->
+    <meta property="og:title" content="Kendrix Brosas | Full Stack Web Developer" />
+    <meta
+      property="og:description"
+      content="Full Stack Web Developer, Graphic Designer, and IT Professional creating modern, scalable web experiences."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/hero-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kendrix Brosas | Full Stack Web Developer" />
+    <meta
+      name="twitter:description"
+      content="Full Stack Web Developer, Graphic Designer, and IT Professional creating modern, scalable web experiences."
+    />
+    <meta name="twitter:image" content="images/hero-image.png" />
+
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" href="images/icon.png" type="image/x-icon" />
     <link rel="apple-touch-icon" href="images/icon.png" />
@@ -64,12 +81,6 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
 
     <style>
-      .background {
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-      }
       .bg-grid {
         background-image:
           linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
@@ -78,31 +89,26 @@
       }
       .dark .bg-grid {
         background-image:
-          linear-gradient(
-            to right,
-            rgba(255, 255, 255, 0.05) 1px,
-            transparent 1px
-          ),
-          linear-gradient(
-            to bottom,
-            rgba(255, 255, 255, 0.05) 1px,
-            transparent 1px
-          );
+          linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
       }
     </style>
   </head>
   <body
     class="bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 font-sans antialiased transition-colors duration-300 selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-neutral-950"
   >
+    <!-- Scroll Progress Bar -->
+    <div
+      id="scroll-progress"
+      class="fixed top-0 left-0 z-[60] h-0.5 w-0 bg-neutral-950 transition-all duration-100 dark:bg-white"
+    ></div>
 
     <!-- Navbar -->
     <header
       class="sticky top-0 z-50 border-b border-neutral-200/80 bg-white/85 backdrop-blur-md dark:border-white/10 dark:bg-neutral-950/90 transition-colors duration-300"
     >
-      <div
-        class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
-      >
-        <a href="#" class="flex items-center gap-3 group">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="#home" class="flex items-center gap-3 group">
           <div
             class="flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-950 text-white transition-transform duration-300 group-hover:scale-105 dark:bg-white dark:text-neutral-950"
           >
@@ -111,27 +117,28 @@
           <span
             class="font-display text-sm font-semibold tracking-wider text-neutral-950 dark:text-white uppercase"
           >
-            Kendrix<span class="text-neutral-400 dark:text-neutral-500"
-              >.dev</span
-            >
+            Kendrix<span class="text-neutral-400 dark:text-neutral-500">.dev</span>
           </span>
         </a>
 
         <!-- Desktop Nav -->
         <nav class="hidden items-center gap-7 md:flex">
           <a
-            href="#"
-            class="text-xs font-medium tracking-widest text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+            href="#home"
+            data-nav-link="home"
+            class="nav-link text-xs font-medium tracking-widest text-neutral-950 dark:text-white transition hover:text-neutral-950 dark:hover:text-white"
             >HOME</a
           >
           <a
             href="#about"
-            class="text-xs font-medium tracking-widest text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+            data-nav-link="about"
+            class="nav-link text-xs font-medium tracking-widest text-neutral-500 dark:text-neutral-400 transition hover:text-neutral-950 dark:hover:text-white"
             >ABOUT</a
           >
           <a
             href="#projects"
-            class="text-xs font-medium tracking-widest text-neutral-600 transition hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
+            data-nav-link="projects"
+            class="nav-link text-xs font-medium tracking-widest text-neutral-500 dark:text-neutral-400 transition hover:text-neutral-950 dark:hover:text-white"
             >PROJECTS</a
           >
           <button
@@ -143,8 +150,18 @@
             <i class="bi bi-moon-stars dark:hidden"></i>
             <i class="bi bi-sun hidden dark:inline"></i>
           </button>
+          <button
+  id="sound-toggle"
+  type="button"
+  aria-label="Toggle sound effects"
+  title="Toggle sound"
+  class="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 text-neutral-700 transition hover:bg-neutral-100 dark:border-white/15 dark:text-neutral-300 dark:hover:bg-white/10"
+>
+  <i class="bi bi-volume-up" id="sound-icon"></i>
+</button>
           <a
             href="#contact"
+            data-nav-link="contact"
             class="rounded-full bg-neutral-950 px-4 py-2 text-xs font-semibold tracking-wider text-white transition hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
           >
             CONTACT
@@ -181,7 +198,7 @@
       >
         <div class="flex flex-col space-y-4">
           <a
-            href="#"
+            href="#home"
             class="mobile-link text-sm font-medium tracking-widest text-neutral-600 hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-white"
             >HOME</a
           >
@@ -205,17 +222,18 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-grid">
+    <section id="home" class="relative overflow-hidden bg-grid">
+      <!-- Particles.js Background (scoped to Hero so it sits above grid & below content) -->
+      <div id="particles-js" class="absolute inset-0 z-0 pointer-events-none"></div>
+
       <div
-        class="mx-auto flex min-h-[88vh] max-w-6xl flex-col-reverse items-center justify-center gap-12 px-6 py-20 lg:flex-row lg:justify-between"
+        class="relative z-10 mx-auto flex min-h-[88vh] max-w-6xl flex-col-reverse items-center justify-center gap-12 px-6 py-20 lg:flex-row lg:justify-between"
       >
         <div class="max-w-2xl text-center lg:text-left" data-aos="fade-right">
           <div
             class="mb-6 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white/80 px-3.5 py-1.5 text-xs font-medium text-neutral-700 shadow-sm backdrop-blur-sm dark:border-white/15 dark:bg-white/5 dark:text-neutral-300"
           >
-            <span
-              class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"
-            ></span>
+            <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
             Available for projects &amp; collaborations
           </div>
 
@@ -225,18 +243,14 @@
             Kendrix Brosas
           </h1>
 
-          <p
-            class="mt-5 text-lg font-medium text-neutral-600 dark:text-neutral-300 sm:text-xl"
-          >
-            Full Stack Web Developer &middot; Graphic Designer &middot; IT
-            Professional
-          </p>
+          <p class="mt-5 text-lg font-medium text-neutral-600 dark:text-neutral-300 sm:text-xl min-h-[1.75rem]">
+  <span id="typed-role">Full Stack Web Developer</span><span class="ml-0.5 inline-block h-5 w-0.5 translate-y-0.5 bg-neutral-950 dark:bg-white animate-pulse"></span>
+</p>
 
           <p
             class="mt-4 max-w-xl text-base leading-relaxed text-neutral-500 dark:text-neutral-400 mx-auto lg:mx-0"
           >
-            Crafting scalable web applications, intuitive interfaces, and
-            automated systems that solve real-world problems.
+            Crafting scalable web applications, intuitive interfaces, and automated systems that solve real-world problems.
           </p>
 
           <div
@@ -290,14 +304,10 @@
     >
       <div class="mx-auto max-w-6xl px-6">
         <div class="mb-14" data-aos="fade-up">
-          <p
-            class="font-display text-xs font-semibold tracking-[0.2em] text-neutral-400 uppercase"
-          >
+          <p class="font-display text-xs font-semibold tracking-[0.2em] text-neutral-400 uppercase">
             Introduction
           </p>
-          <h2
-            class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl"
-          >
+          <h2 class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">
             About Me
           </h2>
           <div class="mt-4 h-1 w-16 rounded-full bg-white"></div>
@@ -309,150 +319,65 @@
             class="lg:col-span-6 space-y-5 text-base leading-relaxed text-neutral-300 sm:text-lg"
             data-aos="fade-right"
           >
-            <h3 class="font-display text-2xl font-semibold text-white">
-              Get to know me
-            </h3>
+            <h3 class="font-display text-2xl font-semibold text-white">Get to know me</h3>
             <p>
-              I’m a dedicated Full-Stack Developer with a passion for creating
-              innovative web and mobile applications.
+              I’m a dedicated Full-Stack Developer with a passion for creating innovative web and mobile applications.
             </p>
             <p>
-              With a Bachelor’s degree in Information Technology and a focus on
-              Web and Mobile Application Development, I bring a comprehensive
-              understanding of both frontend and backend technologies to every
-              project. From crafting responsive designs to optimizing backend
-              performance, I strive to deliver high-quality, scalable, and
-              user-centric applications.
+              With a Bachelor’s degree in Information Technology and a focus on Web and Mobile Application Development, I bring a comprehensive understanding of both frontend and backend technologies to every project. From crafting responsive designs to optimizing backend performance, I strive to deliver high-quality, scalable, and user-centric applications.
             </p>
             <p>
-              I’m also skilled in graphic design and have a keen eye for detail,
-              which allows me to create visually compelling interfaces that
-              elevate the user experience. Let’s create something amazing
-              together!
+              I’m also skilled in graphic design and have a keen eye for detail, which allows me to create visually compelling interfaces that elevate the user experience. Let’s create something amazing together!
             </p>
           </div>
 
           <!-- Tech Stack Grid -->
           <div class="lg:col-span-6" data-aos="fade-left">
-            <h3 class="mb-6 font-display text-2xl font-semibold text-white">
-              Tech Stack
-            </h3>
+            <h3 class="mb-6 font-display text-2xl font-semibold text-white">Tech Stack</h3>
             <div class="grid grid-cols-3 gap-4 sm:grid-cols-4">
-              <div
-                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
-              >
-                <img
-                  src="https://skillicons.dev/icons?i=html"
-                  alt="HTML"
-                  class="h-12 w-12 transition group-hover:scale-110"
-                />
+              <div class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10">
+                <img src="https://skillicons.dev/icons?i=html" alt="HTML" class="h-12 w-12 transition group-hover:scale-110" />
                 <span class="text-xs font-medium text-neutral-300">HTML</span>
               </div>
-              <div
-                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
-              >
-                <img
-                  src="https://skillicons.dev/icons?i=css"
-                  alt="CSS"
-                  class="h-12 w-12 transition group-hover:scale-110"
-                />
+              <div class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10">
+                <img src="https://skillicons.dev/icons?i=css" alt="CSS" class="h-12 w-12 transition group-hover:scale-110" />
                 <span class="text-xs font-medium text-neutral-300">CSS</span>
               </div>
-              <div
-                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
-              >
-                <img
-                  src="https://skillicons.dev/icons?i=js"
-                  alt="JavaScript"
-                  class="h-12 w-12 transition group-hover:scale-110"
-                />
-                <span class="text-xs font-medium text-neutral-300"
-                  >JavaScript</span
-                >
+              <div class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10">
+                <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" class="h-12 w-12 transition group-hover:scale-110" />
+                <span class="text-xs font-medium text-neutral-300">JavaScript</span>
               </div>
-              <div
-                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
-              >
-                <img
-                  src="https://skillicons.dev/icons?i=php"
-                  alt="PHP"
-                  class="h-12 w-12 transition group-hover:scale-110"
-                />
+              <div class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10">
+                <img src="https://skillicons.dev/icons?i=php" alt="PHP" class="h-12 w-12 transition group-hover:scale-110" />
                 <span class="text-xs font-medium text-neutral-300">PHP</span>
               </div>
-              <div
-                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
-              >
-                <img
-                  src="https://skillicons.dev/icons?i=mysql"
-                  alt="MySQL"
-                  class="h-12 w-12 transition group-hover:scale-110"
-                />
+              <div class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10">
+                <img src="https://skillicons.dev/icons?i=mysql" alt="MySQL" class="h-12 w-12 transition group-hover:scale-110" />
                 <span class="text-xs font-medium text-neutral-300">MySQL</span>
               </div>
-              <div
-                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
-              >
-                <img
-                  src="https://skillicons.dev/icons?i=bootstrap"
-                  alt="Bootstrap"
-                  class="h-12 w-12 transition group-hover:scale-110"
-                />
-                <span class="text-xs font-medium text-neutral-300"
-                  >Bootstrap</span
-                >
+              <div class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10">
+                <img src="https://skillicons.dev/icons?i=bootstrap" alt="Bootstrap" class="h-12 w-12 transition group-hover:scale-110" />
+                <span class="text-xs font-medium text-neutral-300">Bootstrap</span>
               </div>
-              <div
-                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
-              >
-                <img
-                  src="https://skillicons.dev/icons?i=cs"
-                  alt="C Sharp"
-                  class="h-12 w-12 transition group-hover:scale-110"
-                />
+              <div class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10">
+                <img src="https://skillicons.dev/icons?i=cs" alt="C Sharp" class="h-12 w-12 transition group-hover:scale-110" />
                 <span class="text-xs font-medium text-neutral-300">C#</span>
               </div>
-              <div
-                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
-              >
-                <img
-                  src="https://skillicons.dev/icons?i=python"
-                  alt="Python"
-                  class="h-12 w-12 transition group-hover:scale-110"
-                />
+              <div class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10">
+                <img src="https://skillicons.dev/icons?i=python" alt="Python" class="h-12 w-12 transition group-hover:scale-110" />
                 <span class="text-xs font-medium text-neutral-300">Python</span>
               </div>
-              <div
-                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
-              >
-                <img
-                  src="https://skillicons.dev/icons?i=java"
-                  alt="Java"
-                  class="h-12 w-12 transition group-hover:scale-110"
-                />
+              <div class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10">
+                <img src="https://skillicons.dev/icons?i=java" alt="Java" class="h-12 w-12 transition group-hover:scale-110" />
                 <span class="text-xs font-medium text-neutral-300">Java</span>
               </div>
-              <div
-                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
-              >
-                <img
-                  src="https://skillicons.dev/icons?i=github"
-                  alt="GitHub"
-                  class="h-12 w-12 transition group-hover:scale-110"
-                />
+              <div class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10">
+                <img src="https://skillicons.dev/icons?i=github" alt="GitHub" class="h-12 w-12 transition group-hover:scale-110" />
                 <span class="text-xs font-medium text-neutral-300">GitHub</span>
               </div>
-              <div
-                class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10"
-              >
-                <img
-                  src="https://skillicons.dev/icons?i=kali"
-                  alt="Kali Linux"
-                  class="h-12 w-12 transition group-hover:scale-110"
-                />
-                <span class="text-xs font-medium text-neutral-300"
-                  >Kali Linux</span
-                >
+              <div class="group flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-white/25 hover:bg-white/10">
+                <img src="https://skillicons.dev/icons?i=kali" alt="Kali Linux" class="h-12 w-12 transition group-hover:scale-110" />
+                <span class="text-xs font-medium text-neutral-300">Kali Linux</span>
               </div>
             </div>
           </div>
@@ -466,307 +391,292 @@
       class="bg-neutral-50 py-24 dark:border-t dark:border-white/10 dark:bg-neutral-950"
     >
       <div class="mx-auto max-w-6xl px-6">
-        <div class="mb-16" data-aos="fade-up">
-          <p
-            class="font-display text-xs font-semibold tracking-[0.2em] text-neutral-500 dark:text-neutral-400 uppercase"
-          >
-            Selected Work
-          </p>
-          <h2
-            class="mt-2 font-display text-4xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-5xl"
-          >
-            Projects
-          </h2>
-          <div
-            class="mt-4 h-1 w-16 rounded-full bg-neutral-950 dark:bg-white"
-          ></div>
+        <div class="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" data-aos="fade-up">
+          <div>
+            <p class="font-display text-xs font-semibold tracking-[0.2em] text-neutral-500 dark:text-neutral-400 uppercase">
+              Selected Work
+            </p>
+            <h2 class="mt-2 font-display text-4xl font-bold tracking-tight text-neutral-950 dark:text-white sm:text-5xl">
+              Projects
+            </h2>
+            <div class="mt-4 h-1 w-16 rounded-full bg-neutral-950 dark:bg-white"></div>
+          </div>
+
+          <!-- Project Category Filter Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+            <button
+              type="button"
+              data-filter="all"
+              class="filter-btn rounded-full bg-neutral-950 px-4 py-2 text-xs font-semibold text-white transition dark:bg-white dark:text-neutral-950"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-filter="web-system"
+              class="filter-btn rounded-full border border-neutral-300 bg-white px-4 py-2 text-xs font-semibold text-neutral-700 transition hover:border-neutral-950 dark:border-white/15 dark:bg-white/5 dark:text-neutral-300 dark:hover:border-white"
+            >
+              Web Systems
+            </button>
+            <button
+              type="button"
+              data-filter="business"
+              class="filter-btn rounded-full border border-neutral-300 bg-white px-4 py-2 text-xs font-semibold text-neutral-700 transition hover:border-neutral-950 dark:border-white/15 dark:bg-white/5 dark:text-neutral-300 dark:hover:border-white"
+            >
+              Inventory
+            </button>
+            <button
+              type="button"
+              data-filter="media"
+              class="filter-btn rounded-full border border-neutral-300 bg-white px-4 py-2 text-xs font-semibold text-neutral-700 transition hover:border-neutral-950 dark:border-white/15 dark:bg-white/5 dark:text-neutral-300 dark:hover:border-white"
+            >
+              Digital Media
+            </button>
+          </div>
         </div>
 
-        <div class="space-y-10">
+        <p class="mb-8 text-xs text-neutral-500 dark:text-neutral-400">
+          <i class="bi bi-zoom-in mr-1"></i> Click any project screenshot to view full size.
+        </p>
+
+        <div class="space-y-10" id="projects-grid">
           <!-- Project 1 -->
           <article
-            class="group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
+            data-category="web-system"
+            class="project-card group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
             data-aos="fade-up"
           >
-            <div
-              class="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800"
+            <button
+              type="button"
+              class="lightbox-trigger relative block w-full overflow-hidden rounded-2xl bg-neutral-100 text-left dark:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-neutral-950 dark:focus:ring-white"
+              data-src="systems/1.png"
+              data-title="Liliw RHU Vaccination Records System"
+              aria-label="Preview Liliw RHU Vaccination Records System screenshot"
             >
               <img
                 src="systems/1.png"
                 alt="Screenshot of the Liliw RHU Vaccination Records System"
                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
-            </div>
+              <span class="pointer-events-none absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-neutral-950/75 text-white opacity-0 transition group-hover:opacity-100">
+                <i class="bi bi-arrows-fullscreen text-xs"></i>
+              </span>
+            </button>
             <div class="space-y-4">
-              <span
-                class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300"
-              >
+              <span class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300">
                 01 &middot; Web System
               </span>
-              <h3
-                class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl"
-              >
+              <h3 class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl">
                 Liliw RHU Vaccination Records System
               </h3>
               <p class="leading-relaxed text-neutral-600 dark:text-neutral-400">
-                A web-based application that automates the process of managing
-                vaccination records for the residents of Liliw, Laguna. Designed
-                to help Rural Health Unit (RHU) staff easily manage and access
-                resident vaccination records.
+                A web-based application that automates the process of managing vaccination records for the residents of Liliw, Laguna. Designed to help Rural Health Unit (RHU) staff easily manage and access resident vaccination records.
               </p>
               <div class="flex flex-wrap gap-2 pt-1">
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >PHP</span
-                >
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >MySQL</span
-                >
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >JavaScript</span
-                >
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >Bootstrap</span
-                >
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">PHP</span>
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">MySQL</span>
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">JavaScript</span>
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">Bootstrap</span>
               </div>
             </div>
           </article>
 
           <!-- Project 2 -->
           <article
-            class="group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
+            data-category="business"
+            class="project-card group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
             data-aos="fade-up"
           >
-            <div
-              class="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800 md:order-2"
+            <button
+              type="button"
+              class="lightbox-trigger relative block w-full overflow-hidden rounded-2xl bg-neutral-100 text-left dark:bg-neutral-800 md:order-2 focus:outline-none focus:ring-2 focus:ring-neutral-950 dark:focus:ring-white"
+              data-src="systems/2.png"
+              data-title="Inventory System"
+              aria-label="Preview Inventory System screenshot"
             >
               <img
                 src="systems/2.png"
                 alt="Screenshot of the Inventory System dashboard"
                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
-            </div>
+              <span class="pointer-events-none absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-neutral-950/75 text-white opacity-0 transition group-hover:opacity-100">
+                <i class="bi bi-arrows-fullscreen text-xs"></i>
+              </span>
+            </button>
             <div class="space-y-4 md:order-1">
-              <span
-                class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300"
-              >
+              <span class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300">
                 02 &middot; Business App
               </span>
-              <h3
-                class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl"
-              >
+              <h3 class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl">
                 Inventory System
               </h3>
               <p class="leading-relaxed text-neutral-600 dark:text-neutral-400">
-                A comprehensive sales inventory system designed to streamline
-                sales and inventory management for businesses. Includes product
-                tracking, sales reporting, and inventory control for accurate
-                business operations.
+                A comprehensive sales inventory system designed to streamline sales and inventory management for businesses. Includes product tracking, sales reporting, and inventory control for accurate business operations.
               </p>
               <div class="flex flex-wrap gap-2 pt-1">
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >PHP</span
-                >
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >MySQL</span
-                >
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >JavaScript</span
-                >
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">PHP</span>
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">MySQL</span>
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">JavaScript</span>
               </div>
             </div>
           </article>
 
           <!-- Project 3 -->
           <article
-            class="group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
+            data-category="media"
+            class="project-card group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
             data-aos="fade-up"
           >
-            <div
-              class="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800"
+            <button
+              type="button"
+              class="lightbox-trigger relative block w-full overflow-hidden rounded-2xl bg-neutral-100 text-left dark:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-neutral-950 dark:focus:ring-white"
+              data-src="systems/3.png"
+              data-title="World Traveler Magazine"
+              aria-label="Preview World Traveler Magazine screenshot"
             >
               <img
                 src="systems/3.png"
                 alt="Screenshot of the World Traveler Magazine project"
                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
-            </div>
+              <span class="pointer-events-none absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-neutral-950/75 text-white opacity-0 transition group-hover:opacity-100">
+                <i class="bi bi-arrows-fullscreen text-xs"></i>
+              </span>
+            </button>
             <div class="space-y-4">
-              <span
-                class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300"
-              >
+              <span class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300">
                 03 &middot; Digital Media
               </span>
-              <h3
-                class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl"
-              >
+              <h3 class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl">
                 World Traveler Magazine
               </h3>
               <p class="leading-relaxed text-neutral-600 dark:text-neutral-400">
-                A digital magazine showcasing travel destinations around the
-                world. Features articles, photography, and travel tips crafted
-                to inspire and inform modern travelers.
+                A digital magazine showcasing travel destinations around the world. Features articles, photography, and travel tips crafted to inspire and inform modern travelers.
               </p>
               <div class="flex flex-wrap gap-2 pt-1">
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >HTML</span
-                >
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >CSS</span
-                >
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >JavaScript</span
-                >
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">HTML</span>
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">CSS</span>
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">JavaScript</span>
               </div>
             </div>
           </article>
 
           <!-- Project 4 -->
           <article
-            class="group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
+            data-category="business"
+            class="project-card group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
             data-aos="fade-up"
           >
-            <div
-              class="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800 md:order-2"
+            <button
+              type="button"
+              class="lightbox-trigger relative block w-full overflow-hidden rounded-2xl bg-neutral-100 text-left dark:bg-neutral-800 md:order-2 focus:outline-none focus:ring-2 focus:ring-neutral-950 dark:focus:ring-white"
+              data-src="systems/4.png"
+              data-title="OYC Inventory System"
+              aria-label="Preview OYC Inventory System screenshot"
             >
               <img
                 src="systems/4.png"
                 alt="Screenshot of the OYC Inventory System"
                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
-            </div>
-            <div class="space-y-4 md:order-1">
-              <span
-                class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300"
-              >
-                04 &middot; Web System
+              <span class="pointer-events-none absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-neutral-950/75 text-white opacity-0 transition group-hover:opacity-100">
+                <i class="bi bi-arrows-fullscreen text-xs"></i>
               </span>
-              <h3
-                class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl"
-              >
+            </button>
+            <div class="space-y-4 md:order-1">
+              <span class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300">
+                04 &middot; Inventory
+              </span>
+              <h3 class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl">
                 OYC Inventory System
               </h3>
               <p class="leading-relaxed text-neutral-600 dark:text-neutral-400">
-                A web-based application that automates business inventory
-                workflows, enabling owners and staff to effortlessly manage,
-                track, and access product information.
+                A web-based application that automates business inventory workflows, enabling owners and staff to effortlessly manage, track, and access product information.
               </p>
               <div class="flex flex-wrap gap-2 pt-1">
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >PHP</span
-                >
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >MySQL</span
-                >
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >JavaScript</span
-                >
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">PHP</span>
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">MySQL</span>
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">JavaScript</span>
               </div>
             </div>
           </article>
 
           <!-- Project 5 -->
           <article
-            class="group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
+            data-category="web-system"
+            class="project-card group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
             data-aos="fade-up"
           >
-            <div
-              class="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800"
+            <button
+              type="button"
+              class="lightbox-trigger relative block w-full overflow-hidden rounded-2xl bg-neutral-100 text-left dark:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-neutral-950 dark:focus:ring-white"
+              data-src="systems/5.png"
+              data-title="Electronic Barangay Integrated Profiling and Monitoring System"
+              aria-label="Preview Electronic Barangay Profiling and Monitoring System screenshot"
             >
               <img
                 src="systems/5.png"
                 alt="Screenshot of the Electronic Barangay Profiling and Monitoring System"
                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
-            </div>
+              <span class="pointer-events-none absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-neutral-950/75 text-white opacity-0 transition group-hover:opacity-100">
+                <i class="bi bi-arrows-fullscreen text-xs"></i>
+              </span>
+            </button>
             <div class="space-y-4">
-              <span
-                class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300"
-              >
+              <span class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300">
                 05 &middot; GovTech
               </span>
-              <h3
-                class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl"
-              >
+              <h3 class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl">
                 Electronic Barangay Integrated Profiling and Monitoring System
               </h3>
               <p class="leading-relaxed text-neutral-600 dark:text-neutral-400">
-                A web-based platform designed to automate the profiling and
-                monitoring of barangay residents, helping local officials and
-                staff efficiently manage constituent records.
+                A web-based platform designed to automate the profiling and monitoring of barangay residents, helping local officials and staff efficiently manage constituent records.
               </p>
               <div class="flex flex-wrap gap-2 pt-1">
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >PHP</span
-                >
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >MySQL</span
-                >
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >JavaScript</span
-                >
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">PHP</span>
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">MySQL</span>
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">JavaScript</span>
               </div>
             </div>
           </article>
 
           <!-- Project 6 -->
           <article
-            class="group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
+            data-category="web-system"
+            class="project-card group grid items-center gap-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm transition duration-300 hover:shadow-xl dark:border-white/10 dark:bg-neutral-900/70 md:grid-cols-2 md:p-8"
             data-aos="fade-up"
           >
-            <div
-              class="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800 md:order-2"
+            <button
+              type="button"
+              class="lightbox-trigger relative block w-full overflow-hidden rounded-2xl bg-neutral-100 text-left dark:bg-neutral-800 md:order-2 focus:outline-none focus:ring-2 focus:ring-neutral-950 dark:focus:ring-white"
+              data-src="systems/6.png"
+              data-title="Plaridel Integrated National High School Enrollment System"
+              aria-label="Preview Plaridel Integrated National High School Enrollment System screenshot"
             >
               <img
                 src="systems/6.png"
                 alt="Screenshot of the Plaridel Integrated National High School Enrollment System"
                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
-            </div>
+              <span class="pointer-events-none absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-neutral-950/75 text-white opacity-0 transition group-hover:opacity-100">
+                <i class="bi bi-arrows-fullscreen text-xs"></i>
+              </span>
+            </button>
             <div class="space-y-4 md:order-1">
-              <span
-                class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300"
-              >
+              <span class="inline-block rounded-full bg-neutral-100 px-3 py-1 text-xs font-semibold tracking-wider text-neutral-700 uppercase dark:bg-white/10 dark:text-neutral-300">
                 06 &middot; EdTech
               </span>
-              <h3
-                class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl"
-              >
+              <h3 class="font-display text-2xl font-bold text-neutral-950 dark:text-white sm:text-3xl">
                 Plaridel Integrated National High School Enrollment System
               </h3>
               <p class="leading-relaxed text-neutral-600 dark:text-neutral-400">
-                A web-based enrollment management system allowing school
-                administrators to manage student information, track enrollment
-                status, and generate reports—reducing paperwork and errors.
+                A web-based enrollment management system allowing school administrators to manage student information, track enrollment status, and generate reports—reducing paperwork and errors.
               </p>
               <div class="flex flex-wrap gap-2 pt-1">
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >PHP</span
-                >
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >MySQL</span
-                >
-                <span
-                  class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300"
-                  >JavaScript</span
-                >
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">PHP</span>
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">MySQL</span>
+                <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700 dark:bg-white/10 dark:text-neutral-300">JavaScript</span>
               </div>
             </div>
           </article>
@@ -781,89 +691,63 @@
     >
       <div class="mx-auto max-w-6xl px-6">
         <div class="mb-14" data-aos="fade-up">
-          <p
-            class="font-display text-xs font-semibold tracking-[0.2em] text-neutral-400 uppercase"
-          >
+          <p class="font-display text-xs font-semibold tracking-[0.2em] text-neutral-400 uppercase">
             Say Hello
           </p>
-          <h2
-            class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl"
-          >
+          <h2 class="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">
             Contact
           </h2>
           <div class="mt-4 h-1 w-16 rounded-full bg-white"></div>
         </div>
 
         <div class="grid gap-12 lg:grid-cols-12">
-          <!-- Contact Info Cards -->
+          <!-- Contact Info Cards (Click to Copy) -->
           <div class="lg:col-span-5 space-y-6" data-aos="fade-right">
             <div class="space-y-3">
-              <h3 class="font-display text-2xl font-semibold text-white">
-                Get in touch
-              </h3>
+              <h3 class="font-display text-2xl font-semibold text-white">Get in touch</h3>
               <p class="text-base leading-relaxed text-neutral-400">
-                I’m always open to new projects and collaborations. Have an idea
-                or need help with an existing build? Send a message or reach out
-                directly.
+                I’m always open to new projects and collaborations. Have an idea or need help with an existing build? Click any card below to copy, or send a direct message.
               </p>
             </div>
 
             <div class="grid gap-4">
-              <a
-                href="mailto:brosaskndrx05@gmail.com"
-                class="group rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/10"
+              <button
+                type="button"
+                data-copy="brosaskndrx05@gmail.com"
+                class="copy-btn group w-full rounded-2xl border border-white/10 bg-white/5 p-5 text-left transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/10"
               >
                 <div class="flex items-center justify-between">
-                  <span
-                    class="text-xs font-semibold tracking-widest text-neutral-400 uppercase"
-                    >Email Me</span
-                  >
-                  <i
-                    class="bi bi-arrow-up-right text-neutral-400 transition group-hover:text-white"
-                  ></i>
+                  <span class="text-xs font-semibold tracking-widest text-neutral-400 uppercase">Email Me</span>
+                  <i class="bi bi-copy text-neutral-400 transition group-hover:text-white"></i>
                 </div>
-                <p
-                  class="mt-2 break-all font-display text-lg font-bold text-white"
-                >
+                <p class="mt-2 break-all font-display text-lg font-bold text-white">
                   brosaskndrx05@gmail.com
                 </p>
-              </a>
+              </button>
 
-              <a
-                href="tel:+639664179718"
-                class="group rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/10"
+              <button
+                type="button"
+                data-copy="+639664179718"
+                class="copy-btn group w-full rounded-2xl border border-white/10 bg-white/5 p-5 text-left transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/10"
               >
                 <div class="flex items-center justify-between">
-                  <span
-                    class="text-xs font-semibold tracking-widest text-neutral-400 uppercase"
-                    >Phone 1</span
-                  >
-                  <i
-                    class="bi bi-telephone text-neutral-400 transition group-hover:text-white"
-                  ></i>
+                  <span class="text-xs font-semibold tracking-widest text-neutral-400 uppercase">Phone 1</span>
+                  <i class="bi bi-copy text-neutral-400 transition group-hover:text-white"></i>
                 </div>
-                <p class="mt-2 font-display text-lg font-bold text-white">
-                  (+63) 966 417 9718
-                </p>
-              </a>
+                <p class="mt-2 font-display text-lg font-bold text-white">(+63) 966 417 9718</p>
+              </button>
 
-              <a
-                href="tel:+639213023468"
-                class="group rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/10"
+              <button
+                type="button"
+                data-copy="+639213023468"
+                class="copy-btn group w-full rounded-2xl border border-white/10 bg-white/5 p-5 text-left transition hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/10"
               >
                 <div class="flex items-center justify-between">
-                  <span
-                    class="text-xs font-semibold tracking-widest text-neutral-400 uppercase"
-                    >Phone 2</span
-                  >
-                  <i
-                    class="bi bi-telephone text-neutral-400 transition group-hover:text-white"
-                  ></i>
+                  <span class="text-xs font-semibold tracking-widest text-neutral-400 uppercase">Phone 2</span>
+                  <i class="bi bi-copy text-neutral-400 transition group-hover:text-white"></i>
                 </div>
-                <p class="mt-2 font-display text-lg font-bold text-white">
-                  (+63) 921 302 3468
-                </p>
-              </a>
+                <p class="mt-2 font-display text-lg font-bold text-white">(+63) 921 302 3468</p>
+              </button>
             </div>
           </div>
 
@@ -876,11 +760,7 @@
             >
               <div class="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label
-                    for="name"
-                    class="mb-2 block text-xs font-semibold tracking-wider text-neutral-300 uppercase"
-                    >Name</label
-                  >
+                  <label for="name" class="mb-2 block text-xs font-semibold tracking-wider text-neutral-300 uppercase">Name</label>
                   <input
                     id="name"
                     name="name"
@@ -891,11 +771,7 @@
                   />
                 </div>
                 <div>
-                  <label
-                    for="email"
-                    class="mb-2 block text-xs font-semibold tracking-wider text-neutral-300 uppercase"
-                    >Email</label
-                  >
+                  <label for="email" class="mb-2 block text-xs font-semibold tracking-wider text-neutral-300 uppercase">Email</label>
                   <input
                     id="email"
                     name="email"
@@ -908,11 +784,7 @@
               </div>
 
               <div>
-                <label
-                  for="subject"
-                  class="mb-2 block text-xs font-semibold tracking-wider text-neutral-300 uppercase"
-                  >Subject</label
-                >
+                <label for="subject" class="mb-2 block text-xs font-semibold tracking-wider text-neutral-300 uppercase">Subject</label>
                 <input
                   id="subject"
                   name="subject"
@@ -924,11 +796,7 @@
               </div>
 
               <div>
-                <label
-                  for="message"
-                  class="mb-2 block text-xs font-semibold tracking-wider text-neutral-300 uppercase"
-                  >Message</label
-                >
+                <label for="message" class="mb-2 block text-xs font-semibold tracking-wider text-neutral-300 uppercase">Message</label>
                 <textarea
                   id="message"
                   name="message"
@@ -953,70 +821,35 @@
     </section>
 
     <!-- Footer -->
-    <footer
-      class="border-t border-white/10 bg-neutral-950 py-8 text-neutral-400"
-    >
-      <div
-        class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 sm:flex-row"
-      >
+    <footer class="border-t border-white/10 bg-neutral-950 py-8 text-neutral-400">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
         <p class="text-sm">
-          &copy; <span id="current-year"></span> Kendrix Brosas. All rights
-          reserved.
+          &copy; <span id="current-year"></span> Kendrix Brosas. All rights reserved.
         </p>
 
         <ul class="flex items-center gap-4">
           <li>
-            <a
-              href="https://www.github.com/kndrxxe"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-white hover:bg-white hover:text-neutral-950"
-            >
+            <a href="https://www.github.com/kndrxxe" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-white hover:bg-white hover:text-neutral-950">
               <i class="bi bi-github"></i>
             </a>
           </li>
           <li>
-            <a
-              href="https://www.facebook.com/KendrixBrosas"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-white hover:bg-white hover:text-neutral-950"
-            >
+            <a href="https://www.facebook.com/KendrixBrosas" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-white hover:bg-white hover:text-neutral-950">
               <i class="bi bi-facebook"></i>
             </a>
           </li>
           <li>
-            <a
-              href="https://www.x.com/kndrxxe"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="X"
-              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-white hover:bg-white hover:text-neutral-950"
-            >
+            <a href="https://www.x.com/kndrxxe" target="_blank" rel="noopener noreferrer" aria-label="X" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-white hover:bg-white hover:text-neutral-950">
               <i class="bi bi-twitter-x"></i>
             </a>
           </li>
           <li>
-            <a
-              href="https://www.instagram.com/kndrxxe"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-white hover:bg-white hover:text-neutral-950"
-            >
+            <a href="https://www.instagram.com/kndrxxe" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-white hover:bg-white hover:text-neutral-950">
               <i class="bi bi-instagram"></i>
             </a>
           </li>
           <li>
-            <a
-              href="https://www.linkedin.com/in/kendrixbrosas"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-white hover:bg-white hover:text-neutral-950"
-            >
+            <a href="https://www.linkedin.com/in/kendrixbrosas" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-neutral-300 transition hover:border-white hover:bg-white hover:text-neutral-950">
               <i class="bi bi-linkedin"></i>
             </a>
           </li>
@@ -1024,36 +857,124 @@
       </div>
     </footer>
 
+    <!-- Back-to-Top Button -->
+    <button
+      id="back-to-top"
+      type="button"
+      aria-label="Scroll back to top"
+      class="fixed right-6 bottom-6 z-40 flex h-11 w-11 translate-y-4 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-950 opacity-0 shadow-lg transition-all duration-300 pointer-events-none hover:bg-neutral-100 dark:border-white/15 dark:bg-neutral-900 dark:text-white dark:hover:bg-neutral-800"
+    >
+      <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- Copy-to-Clipboard Toast -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-6 left-1/2 z-[70] -translate-x-1/2 translate-y-4 flex items-center gap-2 rounded-full bg-neutral-950 px-5 py-2.5 text-xs font-semibold text-white opacity-0 shadow-xl transition-all duration-300 pointer-events-none dark:bg-white dark:text-neutral-950"
+    >
+      <i class="bi bi-check-circle-fill text-emerald-500"></i>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <!-- Image Lightbox Modal -->
+    <div
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Project screenshot preview"
+      class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-8"
+    >
+      <div class="relative w-full max-w-5xl">
+        <div class="mb-3 flex items-center justify-between text-white">
+          <h3 id="lightbox-title" class="font-display text-sm font-semibold sm:text-base truncate pr-4"></h3>
+          <button
+            id="lightbox-close"
+            type="button"
+            aria-label="Close preview"
+            class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/25"
+          >
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="max-h-[80vh] w-full rounded-2xl border border-white/10 bg-neutral-950 object-contain shadow-2xl"
+        />
+      </div>
+    </div>
+
     <!-- Scripts -->
-    <script src="js/script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-      // Init AOS
+      // 1. Init AOS
       AOS.init({
         once: true,
         duration: 600,
         offset: 80,
       });
 
-      // Dynamic Footer Year
-      document.getElementById("current-year").textContent =
-        new Date().getFullYear();
+      // 2. Dynamic Footer Year
+      document.getElementById("current-year").textContent = new Date().getFullYear();
 
-      // Dark Mode Toggle
+      // 3. Init Particles.js (Vincent Garreau)
+      const initParticles = () => {
+        if (typeof particlesJS === "undefined") return;
+        const isDark = document.documentElement.classList.contains("dark");
+        const color = isDark ? "#525252" : "#a3a3a3";
+
+        particlesJS("particles-js", {
+          particles: {
+            number: { value: 60, density: { enable: true, value_area: 800 } },
+            color: { value: color },
+            shape: { type: "circle" },
+            opacity: { value: 0.45, random: false },
+            size: { value: 3, random: true },
+            line_linked: {
+              enable: true,
+              distance: 150,
+              color: color,
+              opacity: 0.3,
+              width: 1,
+            },
+            move: {
+              enable: true,
+              speed: 1.5,
+              direction: "none",
+              out_mode: "out",
+            },
+          },
+          interactivity: {
+            detect_on: "window",
+            events: {
+              onhover: { enable: true, mode: "grab" },
+              onclick: { enable: true, mode: "push" },
+              resize: true,
+            },
+            modes: {
+              grab: { distance: 140, line_linked: { opacity: 0.6 } },
+              push: { particles_nb: 3 },
+            },
+          },
+          retina_detect: true,
+        });
+      };
+      window.addEventListener("load", initParticles);
+
+      // 4. Dark Mode Toggle
       const toggleTheme = () => {
         const isDark = document.documentElement.classList.toggle("dark");
         localStorage.setItem("theme", isDark ? "dark" : "light");
         initParticles();
       };
-      document
-        .getElementById("theme-toggle")
-        .addEventListener("click", toggleTheme);
-      document
-        .getElementById("theme-toggle-mobile")
-        .addEventListener("click", toggleTheme);
+      document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
+      document.getElementById("theme-toggle-mobile").addEventListener("click", toggleTheme);
 
-      // Mobile Navigation Toggle
+      // 5. Mobile Navigation Toggle
       const menuBtn = document.getElementById("menu-btn");
       const mobileMenu = document.getElementById("mobile-menu");
       const menuIcon = document.getElementById("menu-icon");
@@ -1062,9 +983,7 @@
       menuBtn.addEventListener("click", () => {
         const isHidden = mobileMenu.classList.toggle("hidden");
         menuBtn.setAttribute("aria-expanded", String(!isHidden));
-        menuIcon.className = isHidden
-          ? "bi bi-list text-xl"
-          : "bi bi-x-lg text-lg";
+        menuIcon.className = isHidden ? "bi bi-list text-xl" : "bi bi-x-lg text-lg";
       });
 
       mobileLinks.forEach((link) => {
@@ -1074,6 +993,182 @@
           menuIcon.className = "bi bi-list text-xl";
         });
       });
+
+      // 6. Scroll Progress Bar & Back-to-Top Button
+      const progressBar = document.getElementById("scroll-progress");
+      const backToTopBtn = document.getElementById("back-to-top");
+
+      window.addEventListener("scroll", () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = `${progress}%`;
+
+        if (scrollTop > 400) {
+          backToTopBtn.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+          backToTopBtn.classList.add("opacity-100", "translate-y-0");
+        } else {
+          backToTopBtn.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+          backToTopBtn.classList.remove("opacity-100", "translate-y-0");
+        }
+      });
+
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // 7. Active Nav Link Highlighting (IntersectionObserver)
+      const sections = document.querySelectorAll("section[id]");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute("id");
+              navLinks.forEach((link) => {
+                const isActive = link.dataset.navLink === id;
+                link.classList.toggle("text-neutral-950", isActive);
+                link.classList.toggle("dark:text-white", isActive);
+                link.classList.toggle("text-neutral-500", !isActive);
+                link.classList.toggle("dark:text-neutral-400", !isActive);
+              });
+            }
+          });
+        },
+        { rootMargin: "-40% 0px -55% 0px" }
+      );
+      sections.forEach((section) => observer.observe(section));
+
+      // 8. Project Category Filter Tabs
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const projectCards = document.querySelectorAll(".project-card");
+      const activeClasses = ["bg-neutral-950", "text-white", "dark:bg-white", "dark:text-neutral-950"];
+      const inactiveClasses = [
+        "border",
+        "border-neutral-300",
+        "bg-white",
+        "text-neutral-700",
+        "hover:border-neutral-950",
+        "dark:border-white/15",
+        "dark:bg-white/5",
+        "dark:text-neutral-300",
+        "dark:hover:border-white",
+      ];
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter;
+
+          filterBtns.forEach((b) => {
+            b.classList.remove(...activeClasses);
+            b.classList.add(...inactiveClasses);
+          });
+          btn.classList.remove(...inactiveClasses);
+          btn.classList.add(...activeClasses);
+
+          projectCards.forEach((card) => {
+            const match = filter === "all" || card.dataset.category === filter;
+            card.classList.toggle("hidden", !match);
+          });
+        });
+      });
+
+      // 9. Image Lightbox Modal
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxTitle = document.getElementById("lightbox-title");
+      const lightboxClose = document.getElementById("lightbox-close");
+
+      const closeLightbox = () => {
+        lightbox.classList.add("hidden");
+        lightbox.classList.remove("flex");
+        document.body.classList.remove("overflow-hidden");
+      };
+
+      document.querySelectorAll(".lightbox-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          lightboxImg.src = trigger.dataset.src;
+          lightboxImg.alt = trigger.dataset.title;
+          lightboxTitle.textContent = trigger.dataset.title;
+          lightbox.classList.remove("hidden");
+          lightbox.classList.add("flex");
+          document.body.classList.add("overflow-hidden");
+        });
+      });
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !lightbox.classList.contains("hidden")) {
+          closeLightbox();
+        }
+      });
+
+      // 10. Copy-to-Clipboard Toast Notifications
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-message");
+      let toastTimer;
+
+      const showToast = (message) => {
+        toastMsg.textContent = message;
+        toast.classList.remove("opacity-0", "translate-y-4");
+        toast.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add("opacity-0", "translate-y-4");
+          toast.classList.remove("opacity-100", "translate-y-0");
+        }, 2500);
+      };
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = btn.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast(`Copied: ${text}`);
+          } catch {
+            showToast("Failed to copy. Please copy manually.");
+          }
+        });
+      });
+    </script>
+    <script>
+      // Typing Role Effect
+const roles = ["Full Stack Web Developer", "Graphic Designer", "IT Professional"];
+const typedEl = document.getElementById("typed-role");
+let roleIndex = 0;
+let charIndex = roles[0].length;
+let isDeleting = true;
+
+const typeLoop = () => {
+  const current = roles[roleIndex];
+
+  if (isDeleting) {
+    charIndex--;
+    typedEl.textContent = current.substring(0, charIndex);
+  } else {
+    charIndex++;
+    typedEl.textContent = current.substring(0, charIndex);
+  }
+
+  let delay = isDeleting ? 45 : 90;
+
+  if (!isDeleting && charIndex === current.length) {
+    delay = 1800; // Pause when full word is shown
+    isDeleting = true;
+  } else if (isDeleting && charIndex === 0) {
+    isDeleting = false;
+    roleIndex = (roleIndex + 1) % roles.length;
+    delay = 400; // Pause before typing next role
+  }
+
+  setTimeout(typeLoop, delay);
+};
+
+setTimeout(typeLoop, 1800);
     </script>
   </body>
 </html>
